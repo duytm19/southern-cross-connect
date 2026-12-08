@@ -1,0 +1,247 @@
+{
+ "source": ".source/project_southerncross_connect_anz_sre_blueprint.md",
+ "folder": "/home/minh-duy/Projects/southern-cross/project_southerncross_connect_anz_sre_blueprint",
+ "title": "Project SouthernCross Connect — ANZ Bank SRE Blueprint",
+ "groups": [
+  {
+   "heading": "1. Context & Requirements",
+   "summary": "Business context, ANZ Bank JD analysis, functional and measurable non-functional targets.",
+   "shards": [
+    {
+     "file": "context-and-goals.md",
+     "title": "Context & Project Goals",
+     "summary": "Hiring Manager perspective, ANZ Bank Contact Centre modernization context, and +40% complexity goals.",
+     "start": 1,
+     "end": 24,
+     "related": [
+      "jd-analysis.md"
+     ]
+    },
+    {
+     "file": "jd-analysis.md",
+     "title": "JD Analysis & Skill Mapping",
+     "summary": "10 competency groups extracted from the ANZ SRE JD, priority ranking, interviewer rubric, and skill gap mapping.",
+     "start": 25,
+     "end": 87,
+     "related": [
+      "context-and-goals.md",
+      "evaluation-rubric.md"
+     ]
+    },
+    {
+     "file": "business-requirements.md",
+     "title": "Business Requirements",
+     "summary": "Banking contact-centre workflow, stakeholders, 450 RPS baseline / 2,250 RPS (3-min ramp) peak assumptions, constraints, and failure scenarios.",
+     "start": 88,
+     "end": 130,
+     "related": [
+      "non-functional-requirements.md",
+      "performance-chaos-and-testing.md"
+     ]
+    },
+    {
+     "file": "functional-requirements.md",
+     "title": "Functional Requirements",
+     "summary": "Core capabilities across IaC provisioning, progressive release, reliability, reconciliation automation, and incident management.",
+     "start": 131,
+     "end": 159,
+     "related": [
+      "system-architecture.md",
+      "deliverables-and-acceptance.md"
+     ]
+    },
+    {
+     "file": "non-functional-requirements.md",
+     "title": "Non-Functional Requirements",
+     "summary": "Measurable targets for Tier-0/1/2 availability (99.99%/99.95%/99.9%), latency, scaling, KMS/mTLS security, tracing, and cost.",
+     "start": 160,
+     "end": 210,
+     "related": [
+      "sre-and-reliability.md",
+      "security-and-compliance.md",
+      "cloud-and-cost.md"
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "2. Architecture & Platform Engineering",
+   "summary": "System diagrams, Go/Python SRE tooling, Linux internals labs, IaC, containers, and CI/CD pipelines.",
+   "shards": [
+    {
+     "file": "system-architecture.md",
+     "title": "System & Infrastructure Architecture",
+     "summary": "Architecture trade-offs (Serverless + ECS Fargate, DynamoDB idempotency, Pilot Light/Warm Standby DR), Mermaid diagrams, and Go/Python SRE tools.",
+     "start": 211,
+     "end": 371,
+     "related": [
+      "sre-and-reliability.md",
+      "iac-containers-cicd.md",
+      "cloud-and-cost.md"
+     ]
+    },
+    {
+     "file": "linux-and-networking.md",
+     "title": "Linux & Networking Labs",
+     "summary": "Hands-on EC2 Linux bridge troubleshooting labs covering file descriptors, TIME_WAIT/ephemeral ports, OOM, DNS, TLS/mTLS, and MTU.",
+     "start": 372,
+     "end": 397,
+     "related": [
+      "operational-runbooks.md",
+      "interview-preparation.md"
+     ]
+    },
+    {
+     "file": "iac-containers-cicd.md",
+     "title": "IaC, Containers & CI/CD",
+     "summary": "Terraform + CloudFormation + Packer/Ansible stack, Docker & ECS Fargate hardening, and GitHub Actions/CodeDeploy Canary pipeline.",
+     "start": 398,
+     "end": 467,
+     "related": [
+      "system-architecture.md",
+      "security-and-compliance.md"
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "3. SRE, Security & Verification",
+   "summary": "SLOs, observability, Assurance Chapter security controls, load/chaos testing, AWS cost model, and runbooks.",
+   "shards": [
+    {
+     "file": "sre-and-reliability.md",
+     "title": "SRE & Reliability Engineering",
+     "summary": "User-journey SLI/SLO/SLA table, Circuit Breaker graceful degradation, Warm Standby DR (ap-southeast-4, RTO < 10m), capacity math, and SEV1-3 workflow.",
+     "start": 468,
+     "end": 502,
+     "related": [
+      "non-functional-requirements.md",
+      "observability-and-alerting.md",
+      "operational-runbooks.md"
+     ]
+    },
+    {
+     "file": "observability-and-alerting.md",
+     "title": "Monitoring & Observability",
+     "summary": "Unified CloudWatch + OpenTelemetry + Grafana/Loki/Tempo stack, multi-window burn-rate alerting, and 3 operational dashboards.",
+     "start": 503,
+     "end": 530,
+     "related": [
+      "sre-and-reliability.md",
+      "operational-runbooks.md"
+     ]
+    },
+    {
+     "file": "security-and-compliance.md",
+     "title": "Security & Compliance",
+     "summary": "STRIDE threat model and Assurance Chapter controls (IAM Permission Boundaries, PrivateLink, KMS CMK, mTLS, PII redaction, Trivy/Checkov).",
+     "start": 531,
+     "end": 548,
+     "related": [
+      "non-functional-requirements.md",
+      "iac-containers-cicd.md"
+     ]
+    },
+    {
+     "file": "performance-chaos-and-testing.md",
+     "title": "Performance, Chaos & Testing",
+     "summary": "k6 load/spike (450 to 2,250 RPS in 30s)/soak scenarios, bottleneck analysis, 6 chaos experiments (AWS FIS/tc), and software/infra test pyramid.",
+     "start": 549,
+     "end": 600,
+     "related": [
+      "business-requirements.md",
+      "sre-and-reliability.md",
+      "linux-and-networking.md"
+     ]
+    },
+    {
+     "file": "cloud-and-cost.md",
+     "title": "Cloud Architecture & Cost Optimization",
+     "summary": "AWS service selection (ap-southeast-2 / ap-southeast-4), LocalStack vs Staging/Prod strategy, ~$25-35/month lab budget, and Graviton2/NAT cost trade-offs.",
+     "start": 601,
+     "end": 639,
+     "related": [
+      "non-functional-requirements.md",
+      "system-architecture.md"
+     ]
+    },
+    {
+     "file": "operational-runbooks.md",
+     "title": "Operational Runbooks",
+     "summary": "Detailed SEV1/SEV2 runbooks RB-001 (IVR API latency & Lambda throttling) and RB-002 (Linux Adapter CPU & FD exhaustion), plus references to RB-003..RB-005.",
+     "start": 640,
+     "end": 703,
+     "related": [
+      "sre-and-reliability.md",
+      "linux-and-networking.md",
+      "repo-structure-and-docs.md"
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "4. Execution & Evaluation",
+   "summary": "Repository layout, deliverables, interview challenges, 7-milestone build plan, and Hiring Manager rubric.",
+   "shards": [
+    {
+     "file": "repo-structure-and-docs.md",
+     "title": "Project Structure & Documentation",
+     "summary": "Standard southerncross-connect repository tree including Terraform, Go/Python tooling, ADRs (ADR-001..004), and runbooks (RB-001..005).",
+     "start": 704,
+     "end": 785,
+     "related": [
+      "operational-runbooks.md",
+      "execution-plan-milestones.md"
+     ]
+    },
+    {
+     "file": "deliverables-and-acceptance.md",
+     "title": "Deliverables & Acceptance Criteria",
+     "summary": "5 mandatory project deliverables with required artifacts and quantitative acceptance criteria.",
+     "start": 786,
+     "end": 800,
+     "related": [
+      "functional-requirements.md",
+      "execution-plan-milestones.md"
+     ]
+    },
+    {
+     "file": "interview-preparation.md",
+     "title": "Difficulty Calibration & Interview Prep",
+     "summary": "Why the project exceeds the JD by 30-50%, 3 hands-on break-fix challenges, and tiered Junior-to-Principal interview questions.",
+     "start": 801,
+     "end": 834,
+     "related": [
+      "linux-and-networking.md",
+      "evaluation-rubric.md"
+     ]
+    },
+    {
+     "file": "execution-plan-milestones.md",
+     "title": "7-Milestone Execution Plan",
+     "summary": "Step-by-step build roadmap across 7 milestones from cloud foundation and serverless APIs to observability, CI/CD, chaos/DR, and defense.",
+     "start": 835,
+     "end": 935,
+     "related": [
+      "repo-structure-and-docs.md",
+      "deliverables-and-acceptance.md",
+      "evaluation-rubric.md"
+     ]
+    },
+    {
+     "file": "evaluation-rubric.md",
+     "title": "Final Evaluation Rubric",
+     "summary": "Hiring Manager weighted scoring rubric (100%), calibration benchmarks, and objective boundaries vs. live banking production.",
+     "start": 936,
+     "end": 962,
+     "related": [
+      "jd-analysis.md",
+      "interview-preparation.md"
+     ]
+    }
+   ]
+  }
+ ],
+ "frontmatter_lines": 0,
+ "sub_maps": []
+}

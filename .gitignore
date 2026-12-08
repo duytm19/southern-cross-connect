@@ -1,0 +1,86 @@
+# === OS & Editors ===
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+.vscode/
+.idea/
+
+# === Logs & Temp ===
+*.log
+tmp/
+.tmp/
+
+# === Secrets, Env & Local Certificates ===
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.crt
+*.p12
+*.pfx
+
+# === Terraform & Infracost ===
+.terraform/
+.terraform.d/
+*.tfstate
+*.tfstate.*
+*.tfplan
+*.tfplan.*
+*.tfvars
+*.tfvars.json
+!*.tfvars.example
+crash.log
+crash.*.log
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+.terraformrc
+terraform.rc
+.infracost/
+
+# === Packer & Ansible ===
+packer_cache/
+*.retry
+
+# === AWS SAM & LocalStack ===
+.aws-sam/
+.localstack/
+localstack_data/
+
+# === Python (Lambdas, FastAPI, Tools, Checkov) ===
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+*.egg-info/
+.eggs/
+dist/
+build/
+
+# === Go (recon-guard, connect-load-chaos, Terratest) ===
+*.test
+*.out
+coverage.out
+/bin/
+
+# === Node / k6 ===
+node_modules/
+
+# === BMAD local user state ===
+*.user.toml
+# === BMAD local agent state ===
+.agents
+.claude
+skills-lock.json
+_bmad
+_bmad-output
