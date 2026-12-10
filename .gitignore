@@ -25,10 +25,13 @@ tmp/
 # === Terraform & Infracost ===
 .terraform/
 .terraform.d/
+.tflint.d/
+infrastructure/terraform/modules/**/.terraform.lock.hcl
 *.tfstate
 *.tfstate.*
 *.tfplan
 *.tfplan.*
+tfplan
 *.tfvars
 *.tfvars.json
 !*.tfvars.example
@@ -73,14 +76,26 @@ build/
 coverage.out
 /bin/
 
-# === Node / k6 ===
+# === Node / k6 & Load Testing ===
 node_modules/
+load-testing/k6/reports/
+
+# === Observability Local Data (OTel, Prometheus, Grafana, Loki, Tempo) ===
+observability/prometheus/data/
+observability/grafana/data/
+observability/loki/data/
+observability/tempo/data/
+
+# === Security & CI Scan Reports (Checkov, Trivy, Gitleaks) ===
+.trivycache/
+*.sarif
 
 # === BMAD local user state ===
 *.user.toml
+
 # === BMAD local agent state ===
-.agents
-.claude
+.agents/
+.claude/
 skills-lock.json
-_bmad
-_bmad-output
+_bmad/
+_bmad-output/
